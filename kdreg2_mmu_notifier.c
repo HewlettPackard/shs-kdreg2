@@ -37,9 +37,6 @@ kdreg2_invalidate_range_end(struct mmu_notifier *notifier,
 		return;
 	}
 
-	if (kdreg2_detect_fork(context))
-		return;
-
 	KDREG2_DEBUG(KDREG2_DEBUG_MMUNOT, 3, "start 0x%lx, end 0x%lx",
 		     range->start, range->end);
 
@@ -63,9 +60,6 @@ kdreg2_invalidate_range_end(struct mmu_notifier *notifier,
 		KDREG2_WARN(KDREG2_LOG_NORMAL, "mmu_notifier callback given null argument.");
 		return;
 	}
-
-	if (kdreg2_detect_fork(context))
-		return;
 
 	KDREG2_DEBUG(KDREG2_DEBUG_MMUNOT, 3, "start 0x%lx, end 0x%lx",
 		     start, end);
